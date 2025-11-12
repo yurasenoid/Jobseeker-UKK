@@ -1,12 +1,74 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-blue-50: #EFF8FF;
+  --color-blue-100: #DEF0FF;
+  --color-blue-200: #B6E3FF;
+  --color-blue-300: #75CFFF;
+  --color-blue-400: #2CB7FF;
+  --color-blue-500: #00A3FF;
+  --color-blue-600: #007DD4;
+  --color-blue-700: #0063AB;
+  --color-blue-800: #00548D;
+  --color-blue-900: #064674;
+  --color-blue-950: #042C4D;
+
+    --color-orange-50: #FFF7EC;
+  --color-orange-100: #FFEED3;
+  --color-orange-200: #FFD9A5;
+  --color-orange-300: #FFBD6D;
+  --color-orange-400: #FF9532;
+  --color-orange-500: #FF760A;
+  --color-orange-600: #FF5C00;
+  --color-orange-700: #CC4102;
+  --color-orange-800: #A1330B;
+  --color-orange-900: #822C0C;
+  --color-orange-950: #461304;
+
+   --color-yellow-50: #FEF9EC;
+  --color-yellow-100: #FBEFCA;
+  --color-yellow-200: #F7DF90;
+  --color-yellow-300: #F2C854;
+  --color-yellow-400: #EFB430;
+  --color-yellow-500: #E89418;
+  --color-yellow-600: #CD7012;
+  --color-yellow-700: #AA4F13;
+  --color-yellow-800: #8B3E15;
+  --color-yellow-900: #723415;
+  --color-yellow-950: #411907;
+
+    --color-green-50: #EFFEF4;
+  --color-green-100: #DAFEE5;
+  --color-green-200: #B7FBCD;
+  --color-green-300: #80F5A7;
+  --color-green-400: #41E779;
+  --color-green-500: #1BE45F;
+  --color-green-600: #0EAB43;
+  --color-green-700: #0F8637;
+  --color-green-800: #116A30;
+  --color-green-900: #10572A;
+  --color-green-950: #033015;
+
+    --color-gray-50: #FAFAFA;
+  --color-gray-100: #E2E2E2;
+  --color-gray-200: #CCCCCC;
+  --color-gray-300: #B2B2B2;
+  --color-gray-400: #9A9A9A;
+  --color-gray-500: #828283;
+  --color-gray-600: #69696B;
+  --color-gray-700: #515153;
+  --color-gray-800: #39393B;
+  --color-gray-900: #212123;
+  --color-gray-950: #09090B;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-display: var(--font-display), serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -45,6 +107,7 @@
 
 @media (prefers-color-scheme: light) {
   :root {
+    
     --radius: 0.625rem;
     --background: oklch(1 0 0);
     --foreground: oklch(0.141 0.005 285.823);
@@ -183,12 +246,24 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+@keyframes scrollLogo {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-120%); } /* geser keluar layar */
+}
+
+.animate-scrollLogo {
+  display: inline-block;
+  animation: scrollLogo 20s linear infinite;
+  animation-delay: calc(var(--i) * 4s); /* beri jeda untuk stagger */
+}
+
+
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  .font-body {
+    font-family: var(--font-sans);
   }
 
-  body {
-    @apply bg-background text-foreground;
+  .font-display {
+    font-family: var(--font-display);
   }
 }
